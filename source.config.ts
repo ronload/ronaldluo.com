@@ -1,25 +1,11 @@
 import { remarkMdxMermaid } from "fumadocs-core/mdx-plugins";
-import { defineCollections, defineConfig } from "fumadocs-mdx/config";
+import { defineConfig } from "fumadocs-mdx/config";
 import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkJoinCjkLines from "remark-join-cjk-lines";
-import { z } from "zod";
 import linearDark from "./themes/linear-dark.json" with { type: "json" };
 import linearLight from "./themes/linear-light.json" with { type: "json" };
 import tokyoNightDark from "./themes/tokyo-night-dark.json" with { type: "json" };
 import tokyoNightDay from "./themes/tokyo-night-day.json" with { type: "json" };
-
-export const notes = defineCollections({
-  type: "doc",
-  dir: "content/notes",
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.iso.date(),
-    updated: z.iso.date().optional(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
-});
 
 export default defineConfig({
   mdxOptions: {
