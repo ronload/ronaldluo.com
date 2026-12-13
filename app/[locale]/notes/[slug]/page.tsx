@@ -61,8 +61,8 @@ export default async function NotePage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "Notes" });
   const format = await getFormatter({ locale });
   const fallback = isFallbackNote(note, locale);
-  const toc = note.data.toc.filter((item) => item.depth <= 4);
-  const MDX = note.data.body;
+  const { body: MDX, toc: headings } = await note.data.load();
+  const toc = headings.filter((item) => item.depth <= 4);
 
   return (
     <section className="relative flex flex-1 flex-col">
